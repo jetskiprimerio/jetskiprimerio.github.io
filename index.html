@@ -85,21 +85,27 @@
             Pilote <strong class="text-ocean">sem precisar de habilitação</strong>. Até 2 pessoas no mesmo jet, com fotos e vídeos inclusos!
           </p>
 
-          <!-- Foto em destaque no Mobile -->
+          <!-- CARROSSEL DE FOTOS NO MOBILE -->
           <div class="w-full lg:hidden mb-3.5">
-            <div class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 aspect-[16/9] bg-ocean">
-              <img
-                src="1796564835462.jpg"
-                alt="Passeio de Jet Ski Sea-Doo na Barra da Tijuca, Rio de Janeiro"
-                class="w-full h-full object-cover"
-                loading="eager"
-                fetchpriority="high"
-              />
+            <div id="carousel-mobile" class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 aspect-[16/9] bg-ocean select-none">
+              <div class="carousel-track flex h-full transition-transform duration-500 ease-in-out"></div>
+
               <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ocean/75 to-transparent pointer-events-none"></div>
+
+              <!-- Setas -->
+              <button type="button" class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-ocean/65 hover:bg-ocean/90 text-white flex items-center justify-center backdrop-blur-sm transition" aria-label="Foto anterior">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <button type="button" class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-ocean/65 hover:bg-ocean/90 text-white flex items-center justify-center backdrop-blur-sm transition" aria-label="Próxima foto">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+
+              <!-- Selo + Bolinhas -->
               <div class="absolute bottom-2.5 left-3 flex items-center gap-1.5 bg-ocean/80 backdrop-blur-sm text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
                 <span class="w-2 h-2 rounded-full bg-turquoise"></span>
                 <span>Sea-Doo modernos • Coletes inclusos</span>
               </div>
+              <div class="carousel-dots absolute bottom-3 right-3 flex items-center gap-1.5"></div>
             </div>
           </div>
 
@@ -131,21 +137,27 @@
           </a>
         </div>
 
-        <!-- Foto em destaque no Desktop -->
+        <!-- CARROSSEL DE FOTOS NO DESKTOP -->
         <div class="hidden lg:block lg:col-span-6">
-          <div class="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 aspect-[4/3] bg-ocean">
-            <img
-              src="1796564835462.jpg"
-              alt="Passeio de Jet Ski Sea-Doo na Barra da Tijuca, Rio de Janeiro"
-              class="w-full h-full object-cover"
-              loading="eager"
-              fetchpriority="high"
-            />
+          <div id="carousel-desktop" class="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 aspect-[4/3] bg-ocean select-none">
+            <div class="carousel-track flex h-full transition-transform duration-500 ease-in-out"></div>
+
             <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ocean/80 to-transparent pointer-events-none"></div>
+
+            <!-- Setas -->
+            <button type="button" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-ocean/65 hover:bg-ocean/90 text-white flex items-center justify-center backdrop-blur-sm transition cursor-pointer" aria-label="Foto anterior">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-ocean/65 hover:bg-ocean/90 text-white flex items-center justify-center backdrop-blur-sm transition cursor-pointer" aria-label="Próxima foto">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <!-- Selo + Bolinhas -->
             <div class="absolute bottom-4 left-4 flex items-center gap-2 bg-ocean/85 backdrop-blur-sm text-white text-xs font-semibold px-3.5 py-1.5 rounded-full">
               <span class="w-2 h-2 rounded-full bg-turquoise"></span>
               <span>Jet skis modernos Sea-Doo • Coletes salva-vidas inclusos</span>
             </div>
+            <div class="carousel-dots absolute bottom-5 right-4 flex items-center gap-2"></div>
           </div>
         </div>
 
@@ -455,6 +467,91 @@
       </div>
     </div>
   </div>
+
+  <!-- SCRIPT DO CARROSSEL AUTOMÁTICO (6 FOTOS • 3 SEGUNDOS + SETAS + DESLIZAR NO CELULAR) -->
+  <script>
+    const fotosCarrossel = [
+      'foto1.jpg',
+      'foto2.jpg',
+      'foto3.jpg',
+      'foto4.jpg',
+      'foto5.jpg',
+      'foto6.jpg'
+    ];
+
+    function iniciarCarrossel(idContainer, fotos) {
+      const container = document.getElementById(idContainer);
+      if (!container || !fotos.length) return;
+
+      const track = container.querySelector('.carousel-track');
+      const dotsContainer = container.querySelector('.carousel-dots');
+      const prevBtn = container.querySelector('.carousel-prev');
+      const nextBtn = container.querySelector('.carousel-next');
+
+      let indiceAtual = 0;
+      let timer = null;
+
+      fotos.forEach((src, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'w-full h-full shrink-0';
+        slide.innerHTML = `<img src="${src}" alt="Turistas no passeio de Jet Ski na Barra da Tijuca - foto ${i + 1}" class="w-full h-full object-cover" ${i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} />`;
+        track.appendChild(slide);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Ir para foto ${i + 1}`);
+        dot.className = 'h-2 rounded-full transition-all duration-300 cursor-pointer';
+        dot.addEventListener('click', () => irPara(i));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsContainer.children);
+
+      function atualizarVisual() {
+        track.style.transform = `translateX(-${indiceAtual * 100}%)`;
+        dots.forEach((dot, i) => {
+          dot.className = i === indiceAtual
+            ? 'h-2 w-5 rounded-full bg-turquoise transition-all duration-300 cursor-pointer'
+            : 'h-2 w-2 rounded-full bg-white/60 hover:bg-white transition-all duration-300 cursor-pointer';
+        });
+      }
+
+      function reiniciarTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => {
+          indiceAtual = (indiceAtual + 1) % fotos.length;
+          atualizarVisual();
+        }, 3000);
+      }
+
+      function irPara(novoIndice) {
+        indiceAtual = (novoIndice + fotos.length) % fotos.length;
+        atualizarVisual();
+        reiniciarTimer();
+      }
+
+      prevBtn.addEventListener('click', () => irPara(indiceAtual - 1));
+      nextBtn.addEventListener('click', () => irPara(indiceAtual + 1));
+
+      let toqueInicioX = 0;
+      container.addEventListener('touchstart', (e) => {
+        toqueInicioX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      container.addEventListener('touchend', (e) => {
+        const diff = toqueInicioX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 40) {
+          irPara(diff > 0 ? indiceAtual + 1 : indiceAtual - 1);
+        }
+      }, { passive: true });
+
+      atualizarVisual();
+      reiniciarTimer();
+    }
+
+    iniciarCarrossel('carousel-mobile', fotosCarrossel);
+    iniciarCarrossel('carousel-desktop', fotosCarrossel);
+  </script>
 
 </body>
 </html>
