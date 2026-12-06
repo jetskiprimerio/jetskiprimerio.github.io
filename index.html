@@ -3,623 +3,432 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jet Ski Prime Rio | Passeio de Jet Ski na Barra da Tijuca - RJ</title>
-  <meta name="description" content="Passeio e aluguel de Jet Ski na Barra da Tijuca, Rio de Janeiro. Pilote sem habilitação, até 2 pessoas no mesmo jet, com fotos e vídeos inclusos. Saídas da Bella Marina." />
+  <title>Jet Ski Prime Rio | Passeio de Jet Ski na Barra da Tijuca</title>
+  <meta name="description" content="Passeio e aluguel de Jet Ski na Barra da Tijuca, Rio de Janeiro. Pilote sem habilitação, até 2 pessoas no mesmo jet, com fotos e vídeos inclusos. Saídas diárias da Bella Marina." />
   <meta name="theme-color" content="#0A2540" />
 
-  <!-- Pré-conexão e fonte leve Inter com display=swap para máxima velocidade -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
             ocean: '#0A2540',
             turquoise: '#00A8E8',
             whatsapp: '#25D366',
-            whatsappHover: '#1DA851',
-            offwhite: '#F8FAFC',
-          }
-        }
-      }
-    }
+            whatsappDark: '#1EBE5D',
+          },
+        },
+      },
+    };
   </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chevron { transform: rotate(180deg); }
+  </style>
 </head>
-<body class="bg-white text-ocean font-sans antialiased selection:bg-turquoise/20 selection:text-ocean">
+<body class="bg-slate-50 text-ocean font-sans antialiased pb-20 md:pb-0">
 
-  <!-- ===================================================================== -->
-  <!-- 1. HEADER MINIMALISTA (SEM MENU COMPLEXO PARA EVITAR FUGA DE CLIQUE)  -->
-  <!-- ===================================================================== -->
-  <header class="w-full bg-white/95 border-b border-slate-100 sticky top-0 z-30 backdrop-blur-sm">
+  <!-- HEADER LIMPO (SEM MENU DE FUGA) -->
+  <header class="w-full bg-white/95 border-b border-slate-100 sticky top-0 z-40 backdrop-blur-sm">
     <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-      <!-- Logo da Empresa -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <!-- ========== TROQUE AQUI O CAMINHO DA LOGO SE HOSPEDAR EM OUTRO SERVIDOR ========== -->
         <img
           src="Picsart_26-09-11_19-13-29-157.png"
           alt="Logo Jet Ski Prime Rio"
-          class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-ocean/15 shadow-sm shrink-0 bg-ocean"
-          onerror="this.onerror=null; this.src='https://placehold.co/88x88/0A2540/FFFFFF?text=JSP';"
+          class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-ocean/15 shadow-sm shrink-0 bg-ocean"
         />
         <div class="leading-tight truncate">
-          <span class="block text-sm sm:text-base font-extrabold tracking-tight text-ocean">Jet Ski Prime Rio</span>
-          <span class="block text-[11px] font-medium text-slate-500">Bella Marina • Barra da Tijuca</span>
+          <p class="font-extrabold text-sm sm:text-base text-ocean tracking-tight truncate">Jet Ski Prime Rio</p>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Bella Marina • Barra da Tijuca</p>
         </div>
       </div>
 
-      <!-- Selo discreto de horário (visível em telas maiores, compacto no mobile) -->
-      <div class="hidden sm:inline-flex items-center gap-1.5 bg-offwhite border border-slate-200/80 text-ocean text-xs font-semibold px-3 py-1.5 rounded-full">
-        <span class="w-2 h-2 rounded-full bg-whatsapp animate-pulse"></span>
-        <span>Todos os dias • 9h às 18h</span>
-      </div>
+      <a
+        href="https://wa.me/5521984511891?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Jet%20Ski%20Prime%20Rio%20e%20quero%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis%20para%20o%20passeio%20de%20Jet%20Ski%20na%20Barra!"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 bg-whatsapp hover:bg-whatsappDark text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full shadow-sm transition shrink-0"
+      >
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.502 2 2.008 6.493 2.008 12.022c0 1.766.461 3.49 1.337 5.012L2 22l5.107-1.339a9.98 9.98 0 0 0 4.924 1.298h.004c5.528 0 10.023-4.494 10.023-10.023C22.058 6.494 17.56 2 12.031 2zm5.847 14.23c-.246.693-1.43 1.326-1.976 1.41-.505.077-1.158.11-1.872-.118-.434-.139-.99-.324-1.701-.631-2.993-1.292-4.947-4.317-5.097-4.516-.148-.199-1.217-1.621-1.217-3.093 0-1.472.77-2.196 1.044-2.495.274-.299.597-.374.796-.374.199 0 .398.002.572.011.184.009.431-.07.674.514.249.598.847 2.069.921 2.219.075.15.125.324.025.523-.1.2-.149.324-.298.499-.15.174-.315.39-.449.523-.15.15-.306.312-.131.611.174.299.774 1.277 1.662 2.068 1.142 1.018 2.104 1.334 2.403 1.483.299.15.473.125.647-.075.175-.199.747-.872.946-1.171.199-.299.398-.249.672-.15.274.1 1.743.822 2.042.972.299.15.498.224.573.349.074.124.074.722-.172 1.415z"/></svg>
+        <span>WhatsApp</span>
+      </a>
     </div>
   </header>
 
-  <main>
-    <!-- =================================================================== -->
-    <!-- PRIMEIRA DOBRA (HERO - OTIMIZADA PARA CABER NA TELA DO CELULAR)     -->
-    <!-- =================================================================== -->
-    <section class="bg-gradient-to-b from-offwhite to-white pt-3 pb-8 sm:pt-8 sm:pb-12">
-      <div class="max-w-5xl mx-auto px-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+  <!-- 1. PRIMEIRA DOBRA (HERO MOBILE-FIRST) -->
+  <section class="bg-gradient-to-b from-white via-sky-50/40 to-slate-50 pt-3 pb-8 md:py-12">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-center">
 
-          <!-- Coluna de Texto + CTA -->
-          <div class="lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start">
-            <!-- Selo discreto de localização e horário -->
-            <div class="inline-flex items-center gap-1.5 bg-turquoise/10 border border-turquoise/25 text-ocean text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full mb-2.5">
-              <span>📍 Embarque na Barra da Tijuca • Saídas todos os dias (9h às 18h)</span>
-            </div>
-
-            <!-- Título H1 forte e direto -->
-            <h1 class="text-[26px] leading-[1.15] sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-ocean mb-2">
-              Passeio de Jet Ski na <span class="text-turquoise">Barra da Tijuca</span>
-            </h1>
-
-            <!-- Subtítulo persuasivo -->
-            <p class="text-sm sm:text-base text-slate-600 font-medium leading-relaxed max-w-xl mb-3.5 lg:mb-5">
-              Pilote <strong class="text-ocean font-semibold">sem precisar de habilitação</strong>. Até <strong class="text-ocean font-semibold">2 pessoas no mesmo jet</strong>, com <strong class="text-ocean font-semibold">fotos e vídeos inclusos!</strong>
-            </p>
-
-            <!-- Foto em destaque no Mobile (aparece antes do CTA para alto impacto visual na primeira dobra) -->
-            <div class="w-full lg:hidden mb-3.5">
-              <div class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200/80 aspect-[16/9] bg-ocean">
-                <!-- ========== TROQUE AQUI PELA FOTO REAL DO SEU JET SKI ========== -->
-                <img
-                  src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80"
-                  alt="Passeio de Jet Ski Sea-Doo na Barra da Tijuca, Rio de Janeiro"
-                  class="w-full h-full object-cover"
-                  loading="eager"
-                  fetchpriority="high"
-                  onerror="this.onerror=null; this.src='https://placehold.co/900x506/0A2540/FFFFFF?text=Jet+Ski+Prime+Rio+-+Barra+da+Tijuca';"
-                />
-                <!-- Gradiente suave inferior para leitura do selo -->
-                <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ocean/80 to-transparent pointer-events-none"></div>
-                <!-- Selo sutil sobre a foto -->
-                <div class="absolute bottom-2.5 left-2.5 bg-ocean/85 backdrop-blur-sm text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-white/15 flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-turquoise"></span>
-                  <span>Sea-Doo modernos • Coletes inclusos</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Botão CTA Principal Gigante Verde WhatsApp -->
-            <a
-              href="https://wa.me/5521984511891?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Jet%20Ski%20Prime%20Rio%20e%20quero%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis%20para%20o%20passeio%20de%20Jet%20Ski%20na%20Barra!"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsappHover active:scale-[0.99] text-white font-extrabold text-sm sm:text-base tracking-wide px-6 py-4 rounded-xl shadow-lg shadow-whatsapp/30 transition-all duration-200"
-            >
-              <!-- Ícone SVG oficial do WhatsApp -->
-              <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 32 32" aria-hidden="true">
-                <path d="M16.004 2.667C8.636 2.667 2.667 8.636 2.667 16.004c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.788a13.28 13.28 0 0 0 6.505 1.703h.005c7.367 0 13.324-5.968 13.324-13.337 0-3.562-1.387-6.912-3.905-9.431a13.246 13.246 0 0 0-9.424-3.813zm0 24.331h-.004a11.06 11.06 0 0 1-5.637-1.544l-.404-.24-4.055 1.061 1.083-3.953-.264-.42a11.036 11.036 0 0 1-1.693-5.898c0-6.103 4.967-11.07 11.073-11.07 2.957 0 5.736 1.153 7.826 3.245a11.003 11.003 0 0 1 3.242 7.829c0 6.103-4.968 11.07-11.167 10.99zm6.071-8.288c-.333-.167-1.969-.972-2.274-1.083-.305-.111-.527-.167-.749.167-.222.333-.86 1.083-1.055 1.305-.194.222-.389.25-.722.083-.333-.167-1.405-.518-2.677-1.652-.99-.883-1.658-1.974-1.852-2.307-.194-.333-.021-.513.146-.679.15-.149.333-.389.499-.583.167-.194.222-.333.333-.555.111-.222.056-.416-.028-.583-.083-.167-.749-1.805-1.027-2.471-.271-.649-.546-.561-.749-.571-.194-.01-.416-.012-.638-.012s-.583.083-.888.416c-.305.333-1.166 1.139-1.166 2.777s1.194 3.221 1.36 3.443c.167.222 2.349 3.586 5.69 5.028.795.343 1.415.548 1.899.701.798.254 1.524.218 2.098.132.64-.096 1.969-.805 2.247-1.583.278-.777.278-1.444.194-1.583-.083-.139-.305-.222-.638-.389z"/>
-              </svg>
-              <span>VER HORÁRIOS NO WHATSAPP</span>
-            </a>
-
-            <!-- Micro-texto de urgência leve -->
-            <p class="mt-2.5 text-xs text-slate-500 font-medium flex items-center justify-center lg:justify-start gap-1.5">
-              <span class="text-whatsapp font-bold">●</span>
-              <span>Resposta rápida • Garanta seu horário para hoje ou esta semana</span>
-            </p>
+        <div class="lg:col-span-6 flex flex-col">
+          <!-- Selo discreto no topo -->
+          <div class="inline-flex items-center self-start gap-1.5 bg-sky-100/80 text-ocean border border-turquoise/25 text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full mb-2.5">
+            <span>📍 Embarque na Barra da Tijuca • Saídas todos os dias (9h às 18h)</span>
           </div>
 
-          <!-- Foto em destaque no Desktop -->
-          <div class="hidden lg:block lg:col-span-6">
-            <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200/80 aspect-[16/10] bg-ocean">
-              <!-- ========== TROQUE AQUI PELA FOTO REAL DO SEU JET SKI ========== -->
+          <!-- Título principal -->
+          <h1 class="text-[26px] sm:text-4xl lg:text-[42px] font-extrabold text-ocean leading-[1.12] tracking-tight mb-2">
+            Passeio de Jet Ski na <span class="text-turquoise">Barra da Tijuca</span>
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="text-sm sm:text-base text-slate-600 font-medium leading-snug mb-3.5 lg:mb-5">
+            Pilote <strong class="text-ocean">sem precisar de habilitação</strong>. Até 2 pessoas no mesmo jet, com fotos e vídeos inclusos!
+          </p>
+
+          <!-- Foto em destaque no Mobile -->
+          <div class="w-full lg:hidden mb-3.5">
+            <div class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 aspect-[16/9] bg-ocean">
               <img
-                src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80"
+                src="1796564835462.jpg"
                 alt="Passeio de Jet Ski Sea-Doo na Barra da Tijuca, Rio de Janeiro"
                 class="w-full h-full object-cover"
                 loading="eager"
-                onerror="this.onerror=null; this.src='https://placehold.co/1000x625/0A2540/FFFFFF?text=Jet+Ski+Prime+Rio+-+Barra+da+Tijuca';"
+                fetchpriority="high"
               />
-              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ocean/80 to-transparent pointer-events-none"></div>
-              <div class="absolute bottom-3.5 left-3.5 bg-ocean/85 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/15 flex items-center gap-2">
+              <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ocean/75 to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-2.5 left-3 flex items-center gap-1.5 bg-ocean/80 backdrop-blur-sm text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
                 <span class="w-2 h-2 rounded-full bg-turquoise"></span>
                 <span>Sea-Doo modernos • Coletes inclusos</span>
               </div>
             </div>
           </div>
 
-        </div>
-      </div>
-    </section>
+          <!-- Botão CTA Principal Gigante -->
+          <a
+            href="https://wa.me/5521984511891?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Jet%20Ski%20Prime%20Rio%20e%20quero%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis%20para%20o%20passeio%20de%20Jet%20Ski%20na%20Barra!"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsappDark active:scale-[0.99] text-white font-extrabold text-base sm:text-lg px-6 py-4 rounded-2xl shadow-lg shadow-whatsapp/30 transition"
+          >
+            <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.502 2 2.008 6.493 2.008 12.022c0 1.766.461 3.49 1.337 5.012L2 22l5.107-1.339a9.98 9.98 0 0 0 4.924 1.298h.004c5.528 0 10.023-4.494 10.023-10.023C22.058 6.494 17.56 2 12.031 2zm5.847 14.23c-.246.693-1.43 1.326-1.976 1.41-.505.077-1.158.11-1.872-.118-.434-.139-.99-.324-1.701-.631-2.993-1.292-4.947-4.317-5.097-4.516-.148-.199-1.217-1.621-1.217-3.093 0-1.472.77-2.196 1.044-2.495.274-.299.597-.374.796-.374.199 0 .398.002.572.011.184.009.431-.07.674.514.249.598.847 2.069.921 2.219.075.15.125.324.025.523-.1.2-.149.324-.298.499-.15.174-.315.39-.449.523-.15.15-.306.312-.131.611.174.299.774 1.277 1.662 2.068 1.142 1.018 2.104 1.334 2.403 1.483.299.15.473.125.647-.075.175-.199.747-.872.946-1.171.199-.299.398-.249.672-.15.274.1 1.743.822 2.042.972.299.15.498.224.573.349.074.124.074.722-.172 1.415z"/></svg>
+            <span>VER HORÁRIOS NO WHATSAPP</span>
+          </a>
 
-    <!-- =================================================================== -->
-    <!-- 2. BLOCO DE BENEFÍCIOS (4 CARDS COMPACTOS)                          -->
-    <!-- =================================================================== -->
-    <section class="py-8 sm:py-12 bg-white border-t border-slate-100">
-      <div class="max-w-5xl mx-auto px-4">
-        <div class="text-center mb-6">
-          <h2 class="text-xl sm:text-2xl font-extrabold text-ocean tracking-tight">
-            Por que fazer seu passeio com a Jet Ski Prime Rio?
-          </h2>
-        </div>
-
-        <!-- Grid 2x2 no mobile e 4 colunas no desktop -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <!-- Card 1 -->
-          <div class="bg-offwhite border border-slate-200/70 rounded-2xl p-4 flex flex-col items-start shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-turquoise/15 text-turquoise flex items-center justify-center mb-3">
-              <!-- Ícone Segurança / Volante Náutico -->
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-              </svg>
-            </div>
-            <h3 class="text-sm sm:text-base font-bold text-ocean mb-1">Sem Habilitação</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-snug">
-              Você pilota com segurança após um briefing rápido e acompanhamento.
-            </p>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="bg-offwhite border border-slate-200/70 rounded-2xl p-4 flex flex-col items-start shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-turquoise/15 text-turquoise flex items-center justify-center mb-3">
-              <!-- Ícone 2 Pessoas -->
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
-              </svg>
-            </div>
-            <h3 class="text-sm sm:text-base font-bold text-ocean mb-1">Até 2 Pessoas</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-snug">
-              Leve um acompanhante no mesmo jet sem pagar a mais.
-            </p>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="bg-offwhite border border-slate-200/70 rounded-2xl p-4 flex flex-col items-start shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-turquoise/15 text-turquoise flex items-center justify-center mb-3">
-              <!-- Ícone Câmera -->
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
-              </svg>
-            </div>
-            <h3 class="text-sm sm:text-base font-bold text-ocean mb-1">Fotos e Vídeos</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-snug">
-              Registros do seu passeio inclusos para guardar e postar.
-            </p>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="bg-offwhite border border-slate-200/70 rounded-2xl p-4 flex flex-col items-start shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-turquoise/15 text-turquoise flex items-center justify-center mb-3">
-              <!-- Ícone Paisagem / Sol / Mar -->
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-              </svg>
-            </div>
-            <h3 class="text-sm sm:text-base font-bold text-ocean mb-1">Visual Inesquecível</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-snug">
-              Roteiros pela Barra da Tijuca, Canal da Barra, Joatinga e Ilhas Tijucas.
-            </p>
-          </div>
-        </div>
-
-        <!-- Faixa compacta de confiança -->
-        <div class="mt-5 bg-ocean text-white rounded-xl px-4 py-3 text-center text-xs sm:text-sm font-medium flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 shadow-sm">
-          <span class="inline-flex items-center gap-1.5"><span class="text-turquoise font-bold">✓</span> Jet skis modernos Sea-Doo</span>
-          <span class="inline-flex items-center gap-1.5"><span class="text-turquoise font-bold">✓</span> Coletes salva-vidas inclusos</span>
-          <span class="inline-flex items-center gap-1.5"><span class="text-turquoise font-bold">✓</span> Briefing de segurança</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 3. OPÇÕES DE PASSEIO (3 CARDS COM BOTÃO DIRETO PARA O WHATSAPP)     -->
-    <!-- =================================================================== -->
-    <section class="py-10 sm:py-14 bg-offwhite border-t border-slate-100">
-      <div class="max-w-5xl mx-auto px-4">
-        <div class="text-center mb-7">
-          <span class="inline-block text-xs font-bold uppercase tracking-wider text-turquoise mb-1">Escolha sua experiência</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-ocean tracking-tight">
-            Opções de Passeio na Barra
-          </h2>
-          <p class="text-sm text-slate-600 mt-1.5">
-            Todos os passeios incluem até 2 pessoas no mesmo jet, coletes, fotos e vídeos.
+          <!-- Micro-texto -->
+          <p class="text-center sm:text-left text-xs text-slate-500 font-medium mt-2">
+            ⚡ Resposta rápida • Garanta seu horário para hoje ou esta semana
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-
-          <!-- CARD 1: 15 MIN -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between shadow-sm">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <h3 class="text-xl font-extrabold text-ocean">Passeio 15 min</h3>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Experiência rápida</span>
-              </div>
-              <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-                Ideal para sentir a adrenalina pela primeira vez navegando pelo <strong>Canal da Barra e Quebra-Mar</strong>.
-              </p>
-
-              <!-- ========== PREÇO OPCIONAL (REMOVA O COMENTÁRIO PARA EXIBIR) ========== -->
-              <!-- <p class="text-2xl font-extrabold text-ocean mb-4">A partir de R$ 249,90</p> -->
-
-              <ul class="space-y-2 text-xs sm:text-sm text-slate-600 mb-6">
-                <li class="flex items-center gap-2"><span class="text-turquoise font-bold">✓</span> Até 2 pessoas pelo mesmo valor</li>
-                <li class="flex items-center gap-2"><span class="text-turquoise font-bold">✓</span> Fotos e vídeos inclusos</li>
-                <li class="flex items-center gap-2"><span class="text-turquoise font-bold">✓</span> Não precisa de habilitação</li>
-              </ul>
+        <!-- Foto em destaque no Desktop -->
+        <div class="hidden lg:block lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 aspect-[4/3] bg-ocean">
+            <img
+              src="1796564835462.jpg"
+              alt="Passeio de Jet Ski Sea-Doo na Barra da Tijuca, Rio de Janeiro"
+              class="w-full h-full object-cover"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ocean/80 to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-4 left-4 flex items-center gap-2 bg-ocean/85 backdrop-blur-sm text-white text-xs font-semibold px-3.5 py-1.5 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-turquoise"></span>
+              <span>Jet skis modernos Sea-Doo • Coletes salva-vidas inclusos</span>
             </div>
-
-            <a
-              href="https://wa.me/5521984511891?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Jet%20Ski%20Prime%20Rio%20e%20quero%20consultar%20o%20valor%20e%20os%20hor%C3%A1rios%20do%20Passeio%20de%2015%20minutos%20na%20Barra!"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md shadow-whatsapp/20 transition-colors"
-            >
-              <span>Consultar valor e horários</span>
-            </a>
           </div>
-
-          <!-- CARD 2: 30 MIN (DESTAQUE MAIS PROCURADO) -->
-          <div class="relative bg-white rounded-2xl border-2 border-turquoise p-5 sm:p-6 flex flex-col justify-between shadow-lg shadow-turquoise/10">
-            <!-- Badge Mais Procurado -->
-            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-turquoise text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm whitespace-nowrap">
-              ★ Mais Procurado
-            </div>
-
-            <div class="pt-1">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <h3 class="text-xl font-extrabold text-ocean">Passeio 30 min</h3>
-                <span class="text-xs font-semibold bg-turquoise/15 text-ocean px-2.5 py-1 rounded-full">Mais escolhido</span>
-              </div>
-              <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-                O equilíbrio perfeito entre adrenalina e paisagem: <strong>Canal da Barra, Praia da Barra e vista da Joatinga</strong>.
-              </p>
-
-              <!-- ========== PREÇO OPCIONAL (REMOVA O COMENTÁRIO PARA EXIBIR) ========== -->
-              <!-- <p class="text-2xl font-extrabold text-ocean mb-4">A partir de R$ 399,00</p> -->
-
-              <ul class="space-y-2 text-xs sm:text-sm text-slate-700 font-medium mb-6">
-                <li class="flex items-center gap-2"><span class="text-turquoise font-bold">✓</span> Até 2 pessoas pelo mesmo valor</li>
-                <li class="flex items-center gap-2"><span class="text-turquoise font-bold">✓</span> Fotos e vídeos inclusos</li>
-                <li class="flex items-center gap-2"><span class="text-turquoise font-bold">✓</span> Briefing rápido + Sea-Doo moderno</li>
-              </ul>
-            </div>
-
-            <a
-              href="https://wa.me/5521984511891?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Jet%20Ski%20Prime%20Rio%20e%20quero%20consultar%20o%20valor%20e%20os%20hor%C3%A1rios%20do%20Passeio%20de%2030%20minutos%20(Mais%20Procurado)%20na%20Barra!"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-md shadow-whatsapp/30 transition-colors"
-            >
-              <span>Consultar valor e horários</span>
-            </a>
-          </div>
-
-          <!-- CARD 3: 1 HORA -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between shadow-sm">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <h3 class="text-xl font-extrabold text-ocean">Passeio 1 hora</h3>
-                <span class="text-xs font-semibold bg-ocean/10 text-ocean px-2.5 py-1 rounded-full">Roteiro completo</span>
-              </div>
-              <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-                A experiência definitiva pelo mar do Rio: <strong>Canal da Barra, Praia da Joatinga e Ilhas Tijucas</strong>.
-              </p>
-
-              <!-- ========== PREÇO OPCIONAL (REMOVA O COMENTÁRIO PARA EXIBIR) ========== -->
-              <!-- <p class="text-2xl font-extrabold text-ocean mb-4">Consulte valor especial</p> -->
-
-              <ul class="space-y-2 text-xs sm:text-sm text-slate-600 mb-6">
-                <li class="flex items-center gap-2"><span class="text-turquoise font-bold">✓</span> Até 2 pessoas pelo mesmo valor</li>
-                <li class="flex items-center gap-2"><span class="text-turquoise font-bold">✓</span> Fotos e vídeos inclusos</li>
-                <li class="flex items-center gap-2"><span class="text-turquoise font-bold">✓</span> Tempo livre para curtir o visual</li>
-              </ul>
-            </div>
-
-            <a
-              href="https://wa.me/5521984511891?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Jet%20Ski%20Prime%20Rio%20e%20quero%20consultar%20o%20valor%20e%20os%20hor%C3%A1rios%20do%20Passeio%20de%201%20hora%20(Roteiro%20Completo)%20na%20Barra!"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md shadow-whatsapp/20 transition-colors"
-            >
-              <span>Consultar valor e horários</span>
-            </a>
-          </div>
-
         </div>
+
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- =================================================================== -->
-    <!-- 4. PROVA SOCIAL (CONFIANÇA E DEPOIMENTOS)                           -->
-    <!-- =================================================================== -->
-    <section class="py-10 sm:py-14 bg-white border-t border-slate-100">
-      <div class="max-w-5xl mx-auto px-4">
-        <div class="text-center mb-7">
-          <div class="inline-flex items-center gap-2 bg-amber-50 border border-amber-200/80 text-ocean text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-2.5">
-            <span>⭐⭐⭐⭐⭐ 5,0 • Avaliado por turistas no Rio</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-ocean tracking-tight">
-            Quem faz, recomenda
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Depoimento 1 -->
-          <div class="bg-offwhite border border-slate-200/70 rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="text-amber-400 text-sm mb-2">★★★★★</div>
-              <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                "Eu nunca tinha pilotado jet ski e fiquei com receio, mas a equipe explicou tudo com muita calma na Bella Marina. Foi super seguro, eu e minha esposa fomos no mesmo jet e as fotos ficaram incríveis!"
-              </p>
-            </div>
-            <div class="text-xs font-bold text-ocean">
-              Rafael e Camila M. <span class="font-normal text-slate-500">• Turistas de SP</span>
-            </div>
-          </div>
-
-          <!-- Depoimento 2 -->
-          <div class="bg-offwhite border border-slate-200/70 rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="text-amber-400 text-sm mb-2">★★★★★</div>
-              <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                "Melhor passeio da nossa viagem ao Rio! Pegamos o de 30 minutos e o visual da Joatinga visto do mar é absurdo. Atendimento nota 10 pelo WhatsApp e jet skis novinhos."
-              </p>
-            </div>
-            <div class="text-xs font-bold text-ocean">
-              Lucas Henrique <span class="font-normal text-slate-500">• Grupo de amigos (BH)</span>
-            </div>
-          </div>
-
-          <!-- Depoimento 3 -->
-          <div class="bg-offwhite border border-slate-200/70 rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="text-amber-400 text-sm mb-2">★★★★★</div>
-              <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                "Atendimento pontual e super atencioso na Barra. O diferencial de já incluir os vídeos e fotos sem cobrar extra faz toda a diferença. Recomendo de olhos fechados!"
-              </p>
-            </div>
-            <div class="text-xs font-bold text-ocean">
-              Mariana Costa <span class="font-normal text-slate-500">• Visitante no Rio</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 5. PERGUNTAS FREQUENTES (ACORDEÃO INTERATIVO)                       -->
-    <!-- =================================================================== -->
-    <section class="py-10 sm:py-14 bg-offwhite border-t border-slate-100">
-      <div class="max-w-3xl mx-auto px-4">
-        <div class="text-center mb-7">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-ocean tracking-tight">
-            Dúvidas Frequentes
-          </h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Tudo o que você precisa saber antes de embarcar.
-          </p>
-        </div>
-
-        <div class="space-y-3" id="faq-container">
-          <!-- FAQ 1 -->
-          <div class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm">
-            <button
-              type="button"
-              class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-sm sm:text-base text-ocean hover:bg-slate-50/70 transition-colors"
-              aria-expanded="false"
-            >
-              <span>Preciso ter habilitação para pilotar?</span>
-              <svg class="faq-icon w-5 h-5 text-turquoise shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-              </svg>
-            </button>
-            <div class="faq-content hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-              Não precisa ter habilitação! Antes de sair, nossa equipe realiza um briefing rápido e completo com todas as orientações de pilotagem e segurança, além de acompanhamento durante a experiência para você curtir com total tranquilidade.
-            </div>
-          </div>
-
-          <!-- FAQ 2 -->
-          <div class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm">
-            <button
-              type="button"
-              class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-sm sm:text-base text-ocean hover:bg-slate-50/70 transition-colors"
-              aria-expanded="false"
-            >
-              <span>Quantas pessoas podem ir no mesmo jet ski?</span>
-              <svg class="faq-icon w-5 h-5 text-turquoise shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-              </svg>
-            </button>
-            <div class="faq-content hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-              Podem ir até 2 pessoas no mesmo jet ski pelo mesmo valor, sem nenhum custo adicional pelo acompanhante. Os dois coletes salva-vidas também estão inclusos.
-            </div>
-          </div>
-
-          <!-- FAQ 3 -->
-          <div class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm">
-            <button
-              type="button"
-              class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-sm sm:text-base text-ocean hover:bg-slate-50/70 transition-colors"
-              aria-expanded="false"
-            >
-              <span>Onde é o local de embarque?</span>
-              <svg class="faq-icon w-5 h-5 text-turquoise shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-              </svg>
-            </button>
-            <div class="faq-content hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-              O embarque é feito na <strong>Bella Marina</strong>, localizada na Barra da Tijuca – Rio de Janeiro (RJ). O local possui fácil acesso e toda a estrutura de apoio para receber você com conforto antes e depois do passeio.
-            </div>
-          </div>
-
-          <!-- FAQ 4 -->
-          <div class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm">
-            <button
-              type="button"
-              class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-sm sm:text-base text-ocean hover:bg-slate-50/70 transition-colors"
-              aria-expanded="false"
-            >
-              <span>E se chover ou o tempo fechar no dia?</span>
-              <svg class="faq-icon w-5 h-5 text-turquoise shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-              </svg>
-            </button>
-            <div class="faq-content hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-              Sua segurança vem em primeiro lugar! Caso as condições climáticas ou do mar não estejam favoráveis no dia, remarcamos seu passeio com facilidade e sem burocracia para outro dia ou horário disponível.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- 6. RODAPÉ + CONFORMIDADE GOOGLE ADS (COM ESPAÇO PARA BARRA FIXA)      -->
-  <!-- ===================================================================== -->
-  <footer class="bg-ocean text-slate-300 pt-10 pb-28 sm:pb-12">
+  <!-- 2. BLOCO DE BENEFÍCIOS (4 CARDS COMPACTOS) -->
+  <section class="py-8 md:py-12">
     <div class="max-w-5xl mx-auto px-4">
-      <div class="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6 pb-8 border-b border-white/10 text-center sm:text-left">
-        <!-- Logo e Nome -->
-        <div class="flex flex-col sm:flex-row items-center gap-3">
-          <img
-            src="36845.png"
-            alt="Logo Jet Ski Prime Rio"
-            class="w-12 h-12 rounded-full object-cover border-2 border-white/20 bg-white"
-            onerror="this.onerror=null; this.src='https://placehold.co/96x96/FFFFFF/0A2540?text=JSP';"
-          />
-          <div>
-            <h3 class="text-white font-extrabold text-base">Jet Ski Prime Rio</h3>
-            <p class="text-xs text-slate-400">Passeio e Aluguel de Jet Ski no Rio de Janeiro</p>
-          </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-turquoise flex items-center justify-center text-xl mb-2.5">🛟</div>
+          <h2 class="font-bold text-sm sm:text-base text-ocean mb-1">Sem Habilitação</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Você pilota com segurança após um briefing rápido e acompanhamento.</p>
         </div>
 
-        <!-- Informações de Contato e Localização -->
-        <div class="space-y-1 text-xs sm:text-sm">
-          <p><strong class="text-white">Embarque:</strong> Bella Marina – Barra da Tijuca, Rio de Janeiro - RJ</p>
-          <p><strong class="text-white">Horário:</strong> Todos os dias, das 9h às 18h</p>
-          <p><strong class="text-white">WhatsApp:</strong> +55 21 98451-1891</p>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-turquoise flex items-center justify-center text-xl mb-2.5">👥</div>
+          <h2 class="font-bold text-sm sm:text-base text-ocean mb-1">Até 2 Pessoas</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Leve um acompanhante no mesmo jet ski sem pagar nada a mais.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-turquoise flex items-center justify-center text-xl mb-2.5">📸</div>
+          <h2 class="font-bold text-sm sm:text-base text-ocean mb-1">Fotos e Vídeos</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Registros do seu passeio inclusos para guardar e postar.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-turquoise flex items-center justify-center text-xl mb-2.5">🏝️</div>
+          <h2 class="font-bold text-sm sm:text-base text-ocean mb-1">Visual Inesquecível</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Roteiro pelo Canal da Barra, Praia da Joatinga e Ilhas Tijucas.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. OPÇÕES DE PASSEIO (3 CARDS) -->
+  <section class="py-8 md:py-12 bg-white border-y border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center max-w-xl mx-auto mb-6 sm:mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-turquoise">Escolha seu roteiro</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ocean mt-1">Opções de Passeio</h2>
+        <p class="text-sm text-slate-600 mt-1">Jet skis Sea-Doo modernos, coletes salva-vidas e fotos/vídeos inclusos em todas as opções.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+
+        <!-- Card 15 min -->
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wide text-slate-500 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full mb-2">Experiência rápida</span>
+            <h3 class="text-xl font-extrabold text-ocean">Passeio 15 min</h3>
+            <!-- PARA EXIBIR PREÇO, REMOVA OS SINAIS DE COMENTÁRIO ABAIXO:
+            <p class="text-lg font-extrabold text-turquoise mt-1">A partir de R$ 249,90</p>
+            -->
+            <ul class="mt-3 space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><span class="text-turquoise font-bold">✓</span> Ideal para sentir a adrenalina pela primeira vez</li>
+              <li class="flex items-start gap-2"><span class="text-turquoise font-bold">✓</span> Até 2 pessoas no mesmo jet pelo mesmo valor</li>
+              <li class="flex items-start gap-2"><span class="text-turquoise font-bold">✓</span> Fotos, vídeos e coletes inclusos</li>
+            </ul>
+          </div>
+          <a
+            href="https://wa.me/5521984511891?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Jet%20Ski%20Prime%20Rio%20e%20quero%20consultar%20o%20valor%20e%20hor%C3%A1rios%20do%20passeio%20de%2015%20minutos!"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-sm transition"
+          >
+            Consultar valor e horários
+          </a>
+        </div>
+
+        <!-- Card 30 min (Destaque) -->
+        <div class="relative bg-ocean text-white rounded-2xl p-5 border-2 border-turquoise shadow-xl flex flex-col justify-between">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-turquoise text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
+            ⭐ Mais Procurado
+          </div>
+          <div class="pt-1">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wide text-sky-200 bg-white/10 px-2.5 py-0.5 rounded-full mb-2">Mais escolhido</span>
+            <h3 class="text-xl font-extrabold text-white">Passeio 30 min</h3>
+            <!-- PARA EXIBIR PREÇO, REMOVA OS SINAIS DE COMENTÁRIO ABAIXO:
+            <p class="text-lg font-extrabold text-turquoise mt-1">A partir de R$ 399,00</p>
+            -->
+            <ul class="mt-3 space-y-2 text-sm text-sky-100">
+              <li class="flex items-start gap-2"><span class="text-turquoise font-bold">✓</span> Tempo perfeito para curtir e pilotar com calma</li>
+              <li class="flex items-start gap-2"><span class="text-turquoise font-bold">✓</span> Até 2 pessoas no mesmo jet pelo mesmo valor</li>
+              <li class="flex items-start gap-2"><span class="text-turquoise font-bold">✓</span> Fotos, vídeos e coletes inclusos</li>
+            </ul>
+          </div>
+          <a
+            href="https://wa.me/5521984511891?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Jet%20Ski%20Prime%20Rio%20e%20quero%20consultar%20o%20valor%20e%20hor%C3%A1rios%20do%20passeio%20de%2030%20minutos!"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-md transition"
+          >
+            Consultar valor e horários
+          </a>
+        </div>
+
+        <!-- Card 1 hora -->
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wide text-slate-500 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full mb-2">Roteiro completo</span>
+            <h3 class="text-xl font-extrabold text-ocean">Passeio 1 hora</h3>
+            <!-- PARA EXIBIR PREÇO, REMOVA OS SINAIS DE COMENTÁRIO ABAIXO:
+            <p class="text-lg font-extrabold text-turquoise mt-1">Consulte condição especial</p>
+            -->
+            <ul class="mt-3 space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><span class="text-turquoise font-bold">✓</span> Experiência completa pela Barra, Joatinga e Ilhas Tijucas</li>
+              <li class="flex items-start gap-2"><span class="text-turquoise font-bold">✓</span> Até 2 pessoas no mesmo jet pelo mesmo valor</li>
+              <li class="flex items-start gap-2"><span class="text-turquoise font-bold">✓</span> Fotos, vídeos e coletes inclusos</li>
+            </ul>
+          </div>
+          <a
+            href="https://wa.me/5521984511891?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Jet%20Ski%20Prime%20Rio%20e%20quero%20consultar%20o%20valor%20e%20hor%C3%A1rios%20do%20passeio%20de%201%20hora!"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-sm transition"
+          >
+            Consultar valor e horários
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PROVA SOCIAL -->
+  <section class="py-8 md:py-12">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-1.5 rounded-full shadow-sm mb-2">
+          <span class="text-base">⭐⭐⭐⭐⭐</span>
+          <span class="text-xs sm:text-sm font-bold text-ocean">5.0 • Avaliado por turistas no Rio</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ocean">Quem faz, recomenda</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <p class="text-amber-400 text-sm mb-2">★★★★★</p>
+          <p class="text-sm text-slate-600 leading-relaxed">“Nunca tinha pilotado jet ski e fiquei super segura. A equipe explicou tudo certinho antes de sair e o visual da Joatinga é surreal!”</p>
+          <p class="text-xs font-bold text-ocean mt-3">— Camila R. • São Paulo</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <p class="text-amber-400 text-sm mb-2">★★★★★</p>
+          <p class="text-sm text-slate-600 leading-relaxed">“Fomos eu e minha namorada no mesmo jet ski. Atendimento nota 10 na Bella Marina e os vídeos que eles fizeram ficaram absurdos.”</p>
+          <p class="text-xs font-bold text-ocean mt-3">— Rafael M. • Belo Horizonte</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <p class="text-amber-400 text-sm mb-2">★★★★★</p>
+          <p class="text-sm text-slate-600 leading-relaxed">“Jet skis novos, tudo bem organizado e pontual. Melhor passeio que fizemos na Barra da Tijuca, vale cada minuto!”</p>
+          <p class="text-xs font-bold text-ocean mt-3">— Lucas &amp; Fernanda • Curitiba</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PERGUNTAS FREQUENTES (ACORDEÃO) -->
+  <section class="py-8 md:py-12 bg-white border-t border-slate-200/70">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ocean">Dúvidas Frequentes</h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-ocean">
+            <span>Preciso ter habilitação para pilotar?</span>
+            <span class="faq-chevron text-turquoise transition-transform duration-200 shrink-0">▼</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Não precisa! Antes de sair, nossa equipe faz um briefing rápido e completo de segurança, explicando todos os comandos do jet ski e acompanhando você durante o passeio para garantir tranquilidade e diversão.
+          </p>
+        </details>
+
+        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-ocean">
+            <span>Quantas pessoas podem ir no mesmo jet ski?</span>
+            <span class="faq-chevron text-turquoise transition-transform duration-200 shrink-0">▼</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Podem ir até 2 pessoas no mesmo jet ski pagando o mesmo valor — ideal para casais ou amigos que querem dividir a experiência.
+          </p>
+        </details>
+
+        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-ocean">
+            <span>Onde é o local de embarque?</span>
+            <span class="faq-chevron text-turquoise transition-transform duration-200 shrink-0">▼</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Nosso embarque acontece na <strong>Bella Marina</strong>, na Barra da Tijuca – Rio de Janeiro (RJ), um ponto de apoio com fácil acesso e estrutura para receber você com conforto.
+          </p>
+        </details>
+
+        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-ocean">
+            <span>E se chover ou o tempo fechar no dia?</span>
+            <span class="faq-chevron text-turquoise transition-transform duration-200 shrink-0">▼</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Sua segurança vem sempre em primeiro lugar. Se as condições climáticas ou do mar não estiverem adequadas no dia, remarcamos o seu passeio com facilidade para outro horário ou data.
+          </p>
+        </details>
+      </div>
+
+      <!-- CTA Final -->
+      <div class="mt-8 text-center">
+        <a
+          href="https://wa.me/5521984511891?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Jet%20Ski%20Prime%20Rio%20e%20quero%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis%20para%20o%20passeio%20de%20Jet%20Ski%20na%20Barra!"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsappDark text-white font-extrabold text-base px-7 py-4 rounded-2xl shadow-lg shadow-whatsapp/25 transition"
+        >
+          <span>CHAMAR NO WHATSAPP E AGENDAR</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. RODAPÉ + CONFORMIDADE GOOGLE ADS -->
+  <footer class="bg-ocean text-sky-100 py-8">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <img
+          src="Picsart_26-09-11_19-13-29-157.png"
+          alt="Logo Jet Ski Prime Rio"
+          class="w-12 h-12 rounded-full object-cover border border-white/20 bg-ocean shrink-0"
+        />
+        <div>
+          <p class="font-extrabold text-white text-base">Jet Ski Prime Rio</p>
+          <p class="text-xs text-sky-200 mt-0.5">Ponto de embarque e apoio: Bella Marina – Barra da Tijuca, Rio de Janeiro - RJ</p>
+          <p class="text-xs text-sky-200">Funcionamento: Todos os dias, das 9h às 18h • WhatsApp: (21) 98451-1891</p>
         </div>
       </div>
 
-      <!-- Direitos + Link Política de Privacidade -->
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-        <p>© <span id="current-year"></span> Jet Ski Prime Rio. Todos os direitos reservados.</p>
+      <div class="flex flex-col items-center sm:items-end gap-1.5 text-xs">
         <button
           type="button"
-          id="open-privacy-modal"
-          class="underline hover:text-white transition-colors py-1 px-2"
+          onclick="document.getElementById('privacy-modal').classList.remove('hidden')"
+          class="underline text-sky-200 hover:text-white transition cursor-pointer"
         >
           Política de Privacidade
         </button>
+        <p class="text-sky-300/80">© 2026 Jet Ski Prime Rio. Todos os direitos reservados.</p>
       </div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- 7. BARRA FIXA NO MOBILE E BOTÃO FLUTUANTE NO DESKTOP                  -->
-  <!-- ===================================================================== -->
-  <!-- Barra fixa inferior exclusiva para Mobile -->
-  <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 sm:hidden shadow-[0_-4px_15px_rgba(10,37,64,0.08)]">
+  <!-- BARRA FLUTUANTE FIXA NO MOBILE -->
+  <div class="fixed bottom-0 inset-x-0 z-40 p-3 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg md:hidden">
     <a
       href="https://wa.me/5521984511891?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Jet%20Ski%20Prime%20Rio%20e%20quero%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis%20para%20o%20passeio%20de%20Jet%20Ski%20na%20Barra!"
       target="_blank"
       rel="noopener noreferrer"
-      class="w-full flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-md shadow-whatsapp/30 transition-colors"
+      class="w-full flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md"
     >
-      <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16.004 2.667C8.636 2.667 2.667 8.636 2.667 16.004c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.788a13.28 13.28 0 0 0 6.505 1.703h.005c7.367 0 13.324-5.968 13.324-13.337 0-3.562-1.387-6.912-3.905-9.431a13.246 13.246 0 0 0-9.424-3.813zm0 24.331h-.004a11.06 11.06 0 0 1-5.637-1.544l-.404-.24-4.055 1.061 1.083-3.953-.264-.42a11.036 11.036 0 0 1-1.693-5.898c0-6.103 4.967-11.07 11.073-11.07 2.957 0 5.736 1.153 7.826 3.245a11.003 11.003 0 0 1 3.242 7.829c0 6.103-4.968 11.07-11.167 10.99zm6.071-8.288c-.333-.167-1.969-.972-2.274-1.083-.305-.111-.527-.167-.749.167-.222.333-.86 1.083-1.055 1.305-.194.222-.389.25-.722.083-.333-.167-1.405-.518-2.677-1.652-.99-.883-1.658-1.974-1.852-2.307-.194-.333-.021-.513.146-.679.15-.149.333-.389.499-.583.167-.194.222-.333.333-.555.111-.222.056-.416-.028-.583-.083-.167-.749-1.805-1.027-2.471-.271-.649-.546-.561-.749-.571-.194-.01-.416-.012-.638-.012s-.583.083-.888.416c-.305.333-1.166 1.139-1.166 2.777s1.194 3.221 1.36 3.443c.167.222 2.349 3.586 5.69 5.028.795.343 1.415.548 1.899.701.798.254 1.524.218 2.098.132.64-.096 1.969-.805 2.247-1.583.278-.777.278-1.444.194-1.583-.083-.139-.305-.222-.638-.389z"/>
-      </svg>
-      <span>Ver horários no WhatsApp</span>
+      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.502 2 2.008 6.493 2.008 12.022c0 1.766.461 3.49 1.337 5.012L2 22l5.107-1.339a9.98 9.98 0 0 0 4.924 1.298h.004c5.528 0 10.023-4.494 10.023-10.023C22.058 6.494 17.56 2 12.031 2zm5.847 14.23c-.246.693-1.43 1.326-1.976 1.41-.505.077-1.158.11-1.872-.118-.434-.139-.99-.324-1.701-.631-2.993-1.292-4.947-4.317-5.097-4.516-.148-.199-1.217-1.621-1.217-3.093 0-1.472.77-2.196 1.044-2.495.274-.299.597-.374.796-.374.199 0 .398.002.572.011.184.009.431-.07.674.514.249.598.847 2.069.921 2.219.075.15.125.324.025.523-.1.2-.149.324-.298.499-.15.174-.315.39-.449.523-.15.15-.306.312-.131.611.174.299.774 1.277 1.662 2.068 1.142 1.018 2.104 1.334 2.403 1.483.299.15.473.125.647-.075.175-.199.747-.872.946-1.171.199-.299.398-.249.672-.15.274.1 1.743.822 2.042.972.299.15.498.224.573.349.074.124.074.722-.172 1.415z"/></svg>
+      <span>VER HORÁRIOS NO WHATSAPP</span>
     </a>
   </div>
 
-  <!-- Botão flutuante discreto para Desktop/Tablet -->
-  <a
-    href="https://wa.me/5521984511891?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Jet%20Ski%20Prime%20Rio%20e%20quero%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis%20para%20o%20passeio%20de%20Jet%20Ski%20na%20Barra!"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Ver horários no WhatsApp"
-    class="hidden sm:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2.5 bg-whatsapp hover:bg-whatsappHover text-white font-bold text-sm px-5 py-3.5 rounded-full shadow-xl shadow-whatsapp/30 transition-transform hover:scale-105"
-  >
-    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M16.004 2.667C8.636 2.667 2.667 8.636 2.667 16.004c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.788a13.28 13.28 0 0 0 6.505 1.703h.005c7.367 0 13.324-5.968 13.324-13.337 0-3.562-1.387-6.912-3.905-9.431a13.246 13.246 0 0 0-9.424-3.813zm0 24.331h-.004a11.06 11.06 0 0 1-5.637-1.544l-.404-.24-4.055 1.061 1.083-3.953-.264-.42a11.036 11.036 0 0 1-1.693-5.898c0-6.103 4.967-11.07 11.073-11.07 2.957 0 5.736 1.153 7.826 3.245a11.003 11.003 0 0 1 3.242 7.829c0 6.103-4.968 11.07-11.167 10.99zm6.071-8.288c-.333-.167-1.969-.972-2.274-1.083-.305-.111-.527-.167-.749.167-.222.333-.86 1.083-1.055 1.305-.194.222-.389.25-.722.083-.333-.167-1.405-.518-2.677-1.652-.99-.883-1.658-1.974-1.852-2.307-.194-.333-.021-.513.146-.679.15-.149.333-.389.499-.583.167-.194.222-.333.333-.555.111-.222.056-.416-.028-.583-.083-.167-.749-1.805-1.027-2.471-.271-.649-.546-.561-.749-.571-.194-.01-.416-.012-.638-.012s-.583.083-.888.416c-.305.333-1.166 1.139-1.166 2.777s1.194 3.221 1.36 3.443c.167.222 2.349 3.586 5.69 5.028.795.343 1.415.548 1.899.701.798.254 1.524.218 2.098.132.64-.096 1.969-.805 2.247-1.583.278-.777.278-1.444.194-1.583-.083-.139-.305-.222-.638-.389z"/>
-    </svg>
-    <span>Ver horários no WhatsApp</span>
-  </a>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL DE POLÍTICA DE PRIVACIDADE (CONFORMIDADE LGPD / GOOGLE ADS)     -->
-  <!-- ===================================================================== -->
-  <div
-    id="privacy-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-ocean/70 backdrop-blur-sm p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="privacy-modal-title"
-  >
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Cabeçalho do Modal -->
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-        <h2 id="privacy-modal-title" class="text-lg font-extrabold text-ocean">Política de Privacidade</h2>
+  <!-- MODAL POLÍTICA DE PRIVACIDADE (LGPD / GOOGLE ADS) -->
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 bg-ocean/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h3 class="font-extrabold text-lg text-ocean">Política de Privacidade</h3>
         <button
           type="button"
-          id="close-privacy-modal"
-          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-ocean flex items-center justify-center font-bold transition-colors"
-          aria-label="Fechar Política de Privacidade"
+          onclick="document.getElementById('privacy-modal').classList.add('hidden')"
+          class="text-slate-400 hover:text-ocean font-bold text-xl leading-none px-2"
+          aria-label="Fechar"
         >
-          ✕
+          ×
         </button>
       </div>
-
-      <!-- Conteúdo LGPD -->
-      <div class="p-5 overflow-y-auto text-xs sm:text-sm text-slate-600 space-y-3 leading-relaxed">
-        <p>
-          A <strong>Jet Ski Prime Rio</strong> respeita a sua privacidade e está comprometida com a proteção dos dados pessoais em conformidade com a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018).
-        </p>
-        <p>
-          <strong>1. Coleta de Dados:</strong> Este site não coleta dados pessoais automaticamente através de formulários. O contato para consulta de valores, disponibilidade e agendamento de passeios ocorre exclusivamente por iniciativa do visitante ao clicar nos botões de atendimento via WhatsApp.
-        </p>
-        <p>
-          <strong>2. Uso de Cookies e Anúncios:</strong> Podemos utilizar cookies essenciais e ferramentas de análise ou publicidade (como Google Ads) para mensurar o desempenho de campanhas e melhorar a experiência de navegação, sem identificar pessoalmente o usuário.
-        </p>
-        <p>
-          <strong>3. Compartilhamento:</strong> As informações fornecidas voluntariamente via WhatsApp são utilizadas apenas para o atendimento, confirmação de reserva e orientações de embarque na Bella Marina – Barra da Tijuca, Rio de Janeiro - RJ, não sendo comercializadas com terceiros.
-        </p>
-        <p>
-          <strong>4. Contato:</strong> Para dúvidas, solicitações ou exclusão de dados tratados durante o atendimento, entre em contato pelo WhatsApp <strong>+55 21 98451-1891</strong>.
-        </p>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p>A <strong>Jet Ski Prime Rio</strong> respeita a sua privacidade e atua em conformidade com a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018).</p>
+        <p><strong>1. Coleta de dados:</strong> Esta página não possui formulários de coleta automática de dados sensíveis. Ao clicar nos botões de atendimento, você será direcionado voluntariamente ao WhatsApp oficial da empresa para consultar horários, valores e realizar agendamentos.</p>
+        <p><strong>2. Cookies e anúncios:</strong> Podemos utilizar ferramentas de medição de desempenho e publicidade (como Google Ads e Google Analytics) para entender o acesso à página e melhorar nossos serviços.</p>
+        <p><strong>3. Uso das informações:</strong> Os dados informados pelo cliente durante o atendimento via WhatsApp são usados exclusivamente para organização do passeio, segurança náutica e comunicação sobre a reserva, nunca sendo vendidos a terceiros.</p>
+        <p><strong>4. Contato:</strong> Para dúvidas ou solicitação de exclusão de dados, entre em contato pelo WhatsApp (21) 98451-1891.</p>
       </div>
-
-      <!-- Rodapé do Modal -->
-      <div class="px-5 py-3 border-t border-slate-100 bg-offwhite text-right">
+      <div class="mt-5 text-right">
         <button
           type="button"
-          id="close-privacy-modal-btn"
-          class="bg-ocean hover:bg-ocean/90 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition-colors"
+          onclick="document.getElementById('privacy-modal').classList.add('hidden')"
+          class="bg-ocean text-white font-bold text-xs px-5 py-2.5 rounded-xl"
         >
           Entendi
         </button>
@@ -627,77 +436,5 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- SCRIPTS LEVES (ACORDEÃO FAQ + MODAL PRIVACIDADE)                      -->
-  <!-- ===================================================================== -->
-  <script>
-    (function () {
-      // Atualiza o ano no rodapé automaticamente
-      const yearEl = document.getElementById('current-year');
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-      }
-
-      // Acordeão de Perguntas Frequentes (FAQ)
-      const faqButtons = document.querySelectorAll('.faq-btn');
-      faqButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-          const content = btn.nextElementSibling;
-          const icon = btn.querySelector('.faq-icon');
-
-          // Fecha outros itens abertos para manter a página limpa no mobile
-          faqButtons.forEach((otherBtn) => {
-            if (otherBtn !== btn) {
-              otherBtn.setAttribute('aria-expanded', 'false');
-              otherBtn.nextElementSibling.classList.add('hidden');
-              otherBtn.querySelector('.faq-icon').classList.remove('rotate-180');
-            }
-          });
-
-          // Alterna o item clicado
-          btn.setAttribute('aria-expanded', String(!isExpanded));
-          content.classList.toggle('hidden');
-          icon.classList.toggle('rotate-180');
-        });
-      });
-
-      // Modal de Política de Privacidade
-      const modal = document.getElementById('privacy-modal');
-      const openBtn = document.getElementById('open-privacy-modal');
-      const closeBtnX = document.getElementById('close-privacy-modal');
-      const closeBtnFooter = document.getElementById('close-privacy-modal-btn');
-
-      function openModal() {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeModal() {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.style.overflow = '';
-      }
-
-      if (openBtn) openBtn.addEventListener('click', openModal);
-      if (closeBtnX) closeBtnX.addEventListener('click', closeModal);
-      if (closeBtnFooter) closeBtnFooter.addEventListener('click', closeModal);
-
-      // Fecha ao clicar fora do conteúdo do modal
-      if (modal) {
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) closeModal();
-        });
-      }
-
-      // Fecha ao pressionar a tecla ESC
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-          closeModal();
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
